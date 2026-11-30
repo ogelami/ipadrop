@@ -1,0 +1,13 @@
+services:
+  ipadrop:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      UPLOAD_TOKEN: ${UPLOAD_TOKEN:?set UPLOAD_TOKEN}
+      # BASE_URL: https://apps.example.com   # set if the proxy doesn't send X-Forwarded-Proto/Host
+    volumes:
+      - ipadrop-data:/data
+    restart: unless-stopped
+volumes:
+  ipadrop-data:
